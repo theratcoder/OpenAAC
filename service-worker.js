@@ -1,8 +1,11 @@
-const CACHE_NAME = "hello-pwa-v1";
+// increment the cache version to force update
+const CACHE_NAME = "openaac-v1.3";
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
-    "./manifest.json"
+    "./manifest.json",
+    "./styles.css",
+    "./app.js"
 ];
 
 self.addEventListener("install", event => {
@@ -12,9 +15,18 @@ event.waitUntil(
 });
 
 self.addEventListener("fetch", event => {
-    event.respondWith(
-        caches.match(event.request).then(response => {
+    event.respondWith(caches.match(event.request).then(response => {
         return response || fetch(event.request);
-        })
-    );
+    }));
+});
+
+self.addEventListener("activate", event => {
+    event.waitUntil(
+        caches.keys().then(keys =>
+        Promise.all(
+            keys
+            .filter(key => key !== CACHE_NAME)
+            .map(key => caches.delete(key))
+        )
+    ));
 });

@@ -9,13 +9,37 @@
         <!-- PWA manifest -->
         <link rel="manifest" href="manifest.json" />
 
+        <!-- Stylesheet -->
+        <link rel="stylesheet" href="styles.css" />
+
+        <script src="app.js" defer></script>
+
         <!-- iOS support -->
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
     </head>
     <body>
-        <h1>Hello, world!</h1>
+        <div id="board-wrapper">
+            <div id="board">
+                <!-- 4 rows x 3 columns = 12 tiles -->
+                <div class="tile"></div>
+                <div class="tile"></div>
+                <div class="tile"></div>
+
+                <div class="tile"></div>
+                <div class="tile"></div>
+                <div class="tile"></div>
+
+                <div class="tile"></div>
+                <div class="tile"></div>
+                <div class="tile"></div>
+
+                <div class="tile"></div>
+                <div class="tile"></div>
+                <div class="tile"></div>
+            </div>
+        </div>
 
         <script>
 if ("serviceWorker" in navigator) {
