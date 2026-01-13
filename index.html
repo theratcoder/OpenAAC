@@ -12,6 +12,12 @@
         <!-- Stylesheet -->
         <link rel="stylesheet" href="styles.css" />
 
+        <script src="Storage.js" defer></script>
+        <script src="Speech.js" defer></script>
+        <script src="Tile.js" defer></script>
+        <script src="Grid.js" defer></script>
+        <script src="Board.js" defer></script>
+        <script src="Symbol.js" defer></script>
         <script src="app.js" defer></script>
 
         <!-- iOS support -->
@@ -20,27 +26,61 @@
 
     </head>
     <body>
-        <div id="board-wrapper">
-            <div id="board">
-                <!-- 4 rows x 3 columns = 12 tiles -->
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
+        <main>
+            <div id="menu-bar">
+                <button id="home-btn">&#x1f3e0; Home</button>
             </div>
-        </div>
+            <section id="board-view">
+                <div id="board-wrapper">
+                    <div id="board">
+                        <!-- 4 rows x 3 columns = 12 tiles -->
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
 
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="board-editor" hidden>
+                <div id="board-editor-wrapper">
+                    <div id="board-editor">
+                        <!-- 4 rows x 3 columns = 12 tiles -->
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="settings-view" hidden>
+
+            </section>
+            <section id="board-selector" hidden>
+
+            </section>
+        </main>
         <script>
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("service-worker.js");

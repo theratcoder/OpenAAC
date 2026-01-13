@@ -1,11 +1,15 @@
 // increment the cache version to force update
-const CACHE_NAME = "openaac-v1.3";
+const CACHE_NAME = "openaac-v0.0.3";
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
     "./manifest.json",
     "./styles.css",
-    "./app.js"
+    "./app.js",
+    "./Tile.js",
+    "./Speech.js",
+    "./Board.js",
+    "./Grid.js"
 ];
 
 self.addEventListener("install", event => {
